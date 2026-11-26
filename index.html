@@ -65,6 +65,26 @@ details{border:1px solid var(--line);border-radius:11px;margin:10px 0;background
 <div class="actions"><button class="primary" id="evaluate">Évaluer les conditions</button><button id="save">Enregistrer l'analyse</button><button class="danger" id="reset">Effacer ce formulaire</button></div><p id="missing" class="note">Conditions manquantes affichées ici.</p></section>
 <section class="panel wide"><div class="row"><b>Journal local</b><button id="clearLog" class="danger">Effacer le journal</button></div><div id="log" class="note">Aucune analyse enregistrée.</div></section>
 <p class="note">Important : l'application ne reçoit pas encore les cours en direct. Le pont XM MT5 pour Windows/VPS sera une phase séparée. Ne saisis jamais tes identifiants ou mots de passe XM ici. Les données saisies sont stockées localement dans ce navigateur.</p>
+
+<section class="panel" id="captureScanner">
+ <div class="eyebrow">MOBILE IMAGE WORKFLOW · V0.5</div>
+ <div class="row"><div><h2 style="margin:6px 0">Chart Capture Scanner</h2><div class="note">Importe tes captures depuis ton iPhone, dans l’ordre de notre méthode TRESOR FX.</div></div><span class="tag">MANUAL INPUT · READ ONLY</span></div>
+ <div class="capture-grid">
+  <div class="capture-card"><b>01 · D1 — Biais</b><p class="note">J-2 / J-1 · CRT · OB · BB · FVG · liquidité</p><input type="file" accept="image/*" capture="environment" data-shot="D1"><img class="preview" alt="Aperçu D1"><button type="button" class="remove-shot">Retirer</button></div>
+  <div class="capture-card"><b>02 · H4 — Structure</b><p class="note">BOS / CHoCH · déplacement · liquidité externe</p><input type="file" accept="image/*" capture="environment" data-shot="H4"><img class="preview" alt="Aperçu H4"><button type="button" class="remove-shot">Retirer</button></div>
+  <div class="capture-card"><b>03 · M30 — Zones</b><p class="note">Volume Profile · VAH · POC · VAL</p><input type="file" accept="image/*" capture="environment" data-shot="M30"><img class="preview" alt="Aperçu M30"><button type="button" class="remove-shot">Retirer</button></div>
+  <div class="capture-card"><b>04 · M5 — Déclencheur</b><p class="note">CISD / CHoCH · FVG · bougie de retournement</p><input type="file" accept="image/*" capture="environment" data-shot="M5"><img class="preview" alt="Aperçu M5"><button type="button" class="remove-shot">Retirer</button></div>
+ </div>
+ <div class="row" style="margin-top:14px"><span id="captureStatus" class="note">0/4 captures importées.</span><button type="button" id="clearCaptures">Effacer les captures</button></div>
+ <div class="note" style="margin-top:12px">Important : cette version organise et affiche tes images sur l’appareil. Elle ne transmet pas encore les captures à une IA et ne calcule pas automatiquement un signal. Après import, joins les mêmes images dans notre conversation pour l’analyse. Aucun BUY/SELL automatique : statut WAIT tant que les confirmations ne sont pas vérifiées.</div>
+</section>
+<style>
+.capture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.capture-card{min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px;background:#0a111a}.capture-card p{min-height:30px}.capture-card input{width:100%;font-size:11px;padding:8px}.preview{display:none;width:100%;max-height:220px;object-fit:contain;margin-top:10px;border-radius:8px;background:#05080d}.remove-shot{display:none;margin-top:8px;padding:7px 10px;font-size:11px}.capture-card.has-image .preview,.capture-card.has-image .remove-shot{display:block}.tag{font-size:10px;color:var(--gold);border:1px solid var(--line);padding:6px 9px;border-radius:20px}@media(max-width:620px){.capture-grid{grid-template-columns:1fr}#captureScanner{padding:13px}}
+</style>
+<script>
+(()=>{const cards=[...document.querySelectorAll('.capture-card')],status=document.getElementById('captureStatus');let count=0;function update(){count=cards.filter(c=>c.classList.contains('has-image')).length;status.textContent=count+'/4 captures importées.'}cards.forEach(card=>{const input=card.querySelector('input'),img=card.querySelector('img'),remove=card.querySelector('.remove-shot');input.addEventListener('change',()=>{const f=input.files&&input.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Choisis une image.');input.value='';return}const reader=new FileReader();reader.onload=()=>{img.src=reader.result;card.classList.add('has-image');update()};reader.readAsDataURL(f)});remove.addEventListener('click',()=>{input.value='';img.removeAttribute('src');card.classList.remove('has-image');update()})});document.getElementById('clearCaptures').addEventListener('click',()=>{cards.forEach(c=>{c.querySelector('input').value='';c.querySelector('img').removeAttribute('src');c.classList.remove('has-image')});update()});})();
+</script>
+
 </main>
 <script>
 const markets=['XAUUSD','BTCUSD','EURUSD','GBPUSD','US100'],tfs=['D1','H4','H1','M30','M15','M3'];let market='XAUUSD',tf='D1';

@@ -1,11 +1,15 @@
-# XIII CAPITAL FX AI — TRESOR FX
-Version 0.4 — ajustements visuels mobile.
+# XIII CAPITAL FX AI — v0.5
 
-- En-tête compact sur iPhone, nom de marque maintenu sur une seule ligne.
-- Espacements verticaux réduits.
-- Checklist TRESOR FX et journal local conservés.
-- Moteur maintenu sur WAIT : aucune donnée de marché ni aucun signal fictif.
-- Aucune connexion XM MT5 dans cette version.
+Version mobile avec import manuel des captures D1, H4, M30 et M5.
 
-Publication : remplacer `index.html` à la racine du dépôt GitHub, puis valider le commit. GitHub Pages republiera automatiquement.
-Ne jamais saisir les identifiants XM dans cette application.
+## Mise à jour GitHub Pages
+1. Décompresser l’archive.
+2. Ouvrir le dépôt GitHub `Xiii.capitalfx-Ai`.
+3. Remplacer `index.html` et `README.md` par ceux de cette version.
+4. Commit les changements et attendre le déploiement GitHub Pages.
+
+## Limites
+- Import et aperçu des images dans le navigateur uniquement.
+- Les images ne sont pas envoyées à ChatGPT ni à un serveur.
+- Pas d’analyse automatique, de flux de prix ou d’exécution d’ordres.
+- Les captures restent dans la mémoire de la page et peuvent disparaître au rechargement.
