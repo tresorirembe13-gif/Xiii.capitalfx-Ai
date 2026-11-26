@@ -1,79 +1,87 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XIII CAPITAL FX AI</title>
 <style>
-:root{--bg:#080c12;--panel:#101722;--panel2:#0c131d;--line:#202c3b;--muted:#8190a3;--text:#e8eef7;--gold:#d8ad55;--green:#36c991;--red:#f06b73;--blue:#6aa8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 70% -20%,#172538 0,transparent 38%),var(--bg);color:var(--text);font:14px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#080d14eF;position:sticky;top:0;z-index:3}
-.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-weight:900;letter-spacing:-2px;border-radius:10px}.brand strong{letter-spacing:1.7px;font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
-.headright{display:flex;align-items:center;gap:12px}.pill{border:1px solid var(--line);background:var(--panel);padding:8px 11px;border-radius:20px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:7px}
-main{max-width:1500px;margin:auto;padding:22px 24px 40px}.topline{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2.5px;font-weight:700}.title{font-size:25px;font-weight:750;margin:5px 0}.sub{color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns: minmax(0,1.7fr) minmax(300px,.9fr);gap:16px}.panel{background:linear-gradient(145deg,#121b27,#0d141e);border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 12px 30px #0002}
-.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.panelhead h3{margin:0;font-size:12px;letter-spacing:1px;text-transform:uppercase}.muted{color:var(--muted)}.small{font-size:11px}
-select,button{background:#0a111a;color:var(--text);border:1px solid #2a394b;border-radius:7px;padding:9px 11px;font:inherit}button{cursor:pointer}button.active{border-color:var(--gold);color:var(--gold);background:#241e13}
-.marketrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.market{padding:9px 13px;border-radius:8px;font-weight:650;font-size:12px}.market.active{background:#2a2418;border-color:var(--gold);color:#f2cf83}
-.chartbox{height:315px;background:repeating-linear-gradient(0deg,transparent 0 51px,#1b2735 52px),repeating-linear-gradient(90deg,transparent 0 74px,#1b2735 75px),#0a1119;border:1px solid #1d2a39;border-radius:9px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
-.chartinner{max-width:390px}.charticon{font-size:30px;color:#60758c;margin-bottom:10px}.chartinner strong{display:block;font-size:14px;margin-bottom:7px}.chartinner p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
-.tfrow{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.tf{font-size:11px;padding:6px 10px}.tf.active{border-color:var(--blue);color:var(--blue)}
-.statusbox{display:flex;align-items:center;justify-content:space-between;padding:14px;border-radius:9px;background:#111c29;border:1px solid #26384d;margin-bottom:12px}.status{font-weight:800;letter-spacing:1px;color:#f0c875}.status:before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold);border-radius:50%;margin:0 8px 1px 0}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.kpi{background:#0b131d;border:1px solid var(--line);border-radius:8px;padding:11px}.kpi label{display:block;color:var(--muted);font-size:10px;margin-bottom:7px}.kpi b{font-size:14px}
-.signal{font-size:23px;font-weight:850;letter-spacing:2px;color:var(--muted)}.signal.wait{color:var(--gold)}
-.checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.check{padding:10px;background:#0b131d;border:1px solid var(--line);border-radius:8px}.check b{display:block;font-size:11px;margin-bottom:5px}.check span{font-size:10px;color:var(--muted)}
-.wide{grid-column:1/-1}.scan-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.scan{background:#0b131d;border:1px solid var(--line);padding:12px;border-radius:8px}.scan b{display:block;font-size:12px;margin-bottom:7px}.scan span{font-size:10px;color:var(--muted)}.tag{display:inline-block;border:1px solid #5b4a2b;color:#d9b765;background:#211b11;padding:3px 6px;border-radius:5px;font-size:9px;margin-top:7px}
-.bottomgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.level{background:#0b131d;border:1px solid var(--line);border-radius:8px;padding:10px}.level label{display:block;font-size:10px;color:var(--muted);margin-bottom:7px}.level b{font-size:13px;color:#aab8c9}
-.note{font-size:11px;line-height:1.6;color:var(--muted);margin-top:12px}.footer{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;display:flex;justify-content:space-between;color:#657488;font-size:10px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}.scan-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){header{padding:0 14px}.headright .pill:nth-child(2){display:none}main{padding:17px 12px}.title{font-size:21px}.chartbox{height:240px}.bottomgrid{grid-template-columns:1fr}.scan-grid{grid-template-columns:repeat(2,1fr)}.levels{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(3,1fr)}}
+:root{--bg:#080c12;--line:#253246;--muted:#91a0b3;--text:#e8eef7;--gold:#d8ad55}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#1b2b40 0,transparent 42%),var(--bg);color:var(--text);font:14px Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{height:70px;position:sticky;top:0;z-index:5;background:#080d14ed;border-bottom:1px solid var(--line);padding:0 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:1.6px;font-size:14px;white-space:nowrap;min-width:0;flex-shrink:1}.brand:before{content:"XIII";display:grid;place-items:center;width:39px;height:39px;border:1px solid var(--gold);border-radius:10px;color:var(--gold);font-size:12px;letter-spacing:-1px}.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:2.2px;margin-top:4px}
+.pill{border:1px solid var(--line);border-radius:20px;padding:8px 12px;color:var(--muted);font-size:10px;white-space:nowrap;background:#101722}
+main{max-width:1420px;margin:auto;padding:22px 24px 45px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2.7px;font-weight:750}.title{font-size:27px;font-weight:800;margin:6px 0}.muted,.note{color:var(--muted)}.note{font-size:11px;line-height:1.6}
+.panel{background:linear-gradient(145deg,#121b27,#0d141e);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 12px 30px #0002}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.markets,.tfs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button,input,select,textarea{font:inherit;color:var(--text);background:#0a111a;border:1px solid #2a394b;border-radius:8px;padding:10px 12px;max-width:100%}button{cursor:pointer}button.active{border-color:var(--gold);color:#f2cf83;background:#2a2418;box-shadow:inset 0 0 0 1px #d8ad5522}
+textarea{width:100%;min-height:76px;resize:vertical;line-height:1.5}input[type=text],input[type=number]{width:100%}label{font-size:11px;color:var(--muted);display:block;margin:10px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{min-width:0}.full{grid-column:1/-1}
+.status{border:1px solid #66512b;background:linear-gradient(90deg,#211b11,#292012);color:#f0ca78;padding:15px;border-radius:10px;font-weight:900;letter-spacing:2px;text-align:center;font-size:23px;margin:12px 0}
+details{border:1px solid var(--line);border-radius:11px;margin:10px 0;background:linear-gradient(145deg,#101925,#0b131d);overflow:hidden}summary{cursor:pointer;padding:15px 16px;font-weight:760;list-style:none;display:flex;align-items:center;gap:10px}summary:before{content:"+";color:var(--gold);font-size:18px;font-weight:500}details[open] summary:before{content:"−"}details .inside{padding:0 16px 16px;border-top:1px solid #1d2a39}
+.check{display:flex;align-items:center;gap:9px;padding:8px 0;font-size:12px}.check input{accent-color:var(--gold);width:17px;height:17px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.kpi{background:#0b131d;border:1px solid var(--line);padding:12px;border-radius:9px;min-width:0}.kpi small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px}.kpi b{display:block;margin-top:6px;font-size:14px;overflow-wrap:anywhere}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.primary{border-color:var(--gold);color:#f2cf83;background:#241e13}.danger{border-color:#75434a;color:#ff9ba1}.entry{border-top:1px solid var(--line);padding:11px 0;font-size:12px}.tag{color:var(--gold);font-size:10px;line-height:1.6}
+@media(min-width:900px){.analysis-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.8fr);gap:14px;align-items:start}.analysis-layout>.panel{margin-top:0}.analysis-layout .wide{grid-column:1/-1}}
+@media(max-width:650px){header{height:60px;padding:0 10px;gap:7px}.brand{font-size:10px;letter-spacing:.8px;gap:7px;line-height:1.1}.brand:before{width:30px;height:34px;flex:0 0 30px;font-size:10px}.brand small{font-size:7px;letter-spacing:1.25px;margin-top:3px}.header-status{font-size:8px;padding:6px 7px;letter-spacing:0}main{padding:13px 12px 30px}.title{font-size:21px}.panel{padding:13px;border-radius:12px}.grid{grid-template-columns:1fr;gap:8px}.kpis{gap:6px}.kpi{padding:9px}.kpi b{font-size:12px}summary{padding:14px;font-size:13px}.markets button,.tfs button{padding:9px 11px;font-size:11px}.status{font-size:21px}.markets{margin:9px 0}.tfs{margin:8px 0 10px}.analysis-layout>.row{margin-bottom:0}.analysis-layout .panel{margin-top:8px}}
 </style>
 </head>
 <body>
-<header>
- <div class="brand"><div class="mark">XIII</div><div><strong>XIII CAPITAL FX AI</strong><small>POWERED BY TRESOR FX</small></div></div>
- <div class="headright"><span class="pill"><i class="dot"></i>MT5 NON CONNECTÉ</span><span class="pill">MODE PROTOTYPE</span></div>
-</header>
+<header><div class="brand">XIII CAPITAL FX AI<small>POWERED BY TRESOR FX</small></div><span class="pill header-status">XM MT5 : NON CONNECTÉ</span></header>
 <main>
- <div class="topline"><div><div class="eyebrow">INSTITUTIONAL MARKET INTELLIGENCE</div><div class="title">Trading Scanner</div><div class="sub">Analyse multi-timeframe · SMC d'abord, ICT ensuite</div></div><div class="sub" id="clock">--:--:--</div></div>
- <div class="marketrow" id="markets">
-  <button class="market active" data-market="XAUUSD">XAUUSD</button><button class="market" data-market="BTCUSD">BTCUSD</button><button class="market" data-market="EURUSD">EURUSD</button><button class="market" data-market="GBPUSD">GBPUSD</button><button class="market" data-market="US100">US100</button>
- </div>
- <div class="grid">
-  <section class="panel">
-   <div class="panelhead"><h3 id="charttitle">XAUUSD · Graphique principal</h3><span class="small muted">Flux réel requis</span></div>
-   <div class="chartbox"><div class="chartinner"><div class="charticon">⌁</div><strong>En attente de connexion XM MT5</strong><p>Le graphique et les prix apparaîtront ici lorsque le pont MT5 sera installé et connecté. Aucun cours fictif n'est affiché dans ce prototype.</p></div></div>
-   <div class="tfrow" id="tfs"><button class="tf">D1</button><button class="tf">H4</button><button class="tf">H1</button><button class="tf">M30</button><button class="tf">M15</button><button class="tf active">M3</button></div>
-  </section>
-  <aside class="panel">
-   <div class="panelhead"><h3>Signal engine</h3><span class="small muted">TRESOR FX</span></div>
-   <div class="statusbox"><div><div class="small muted">ÉTAT DU SETUP</div><div class="status">WAITING FOR DATA</div></div><div class="signal wait">WAIT</div></div>
-   <div class="kpis"><div class="kpi"><label>BIAS D1</label><b>Non défini</b></div><div class="kpi"><label>SETUP</label><b>En attente</b></div><div class="kpi"><label>CONFIRMATION</label><b>—</b></div></div>
-   <div class="panelhead"><h3>Trade plan</h3><span class="small muted">Pas d'ordre auto</span></div>
-   <div class="levels"><div class="level"><label>ENTRY</label><b>—</b></div><div class="level"><label>STOP LOSS</label><b>—</b></div><div class="level"><label>TAKE PROFIT</label><b>—</b></div><div class="level"><label>R:R</label><b>—</b></div></div>
-   <p class="note">Un signal BUY ou SELL ne sera proposé qu'après réception des données et validation des règles. Le scanner ne passe aucun ordre.</p>
-  </aside>
-  <section class="panel wide">
-   <div class="panelhead"><h3>Multi-timeframe analysis</h3><span class="small muted">Statut des modules · données non connectées</span></div>
-   <div class="scan-grid">
-    <div class="scan"><b>D1 · Direction</b><span>CRT · OB · BB · FVG</span><div class="tag">WAITING FOR DATA</div></div>
-    <div class="scan"><b>H4 · Structure</b><span>Structure · displacement</span><div class="tag">WAITING FOR DATA</div></div>
-    <div class="scan"><b>H1 · Liquidity</b><span>BSL · SSL · external</span><div class="tag">WAITING FOR DATA</div></div>
-    <div class="scan"><b>M30 · Volume</b><span>POC · VAH · VAL</span><div class="tag">WAITING FOR DATA</div></div>
-    <div class="scan"><b>M15 · Setup</b><span>OB · FVG · breaker · OTE</span><div class="tag">WAITING FOR DATA</div></div>
-    <div class="scan"><b>M3 · Entry</b><span>CISD · CHoCH · candle</span><div class="tag">WAITING FOR DATA</div></div>
-   </div>
-  </section>
- </div>
- <div class="bottomgrid">
-  <section class="panel"><div class="panelhead"><h3>Previous day volume profile</h3><span class="small muted">M30 · Fixed range</span></div><div class="levels"><div class="level"><label>VAH</label><b>—</b></div><div class="level"><label>POC</label><b>—</b></div><div class="level"><label>VAL</label><b>—</b></div><div class="level"><label>SESSION</label><b>—</b></div></div><p class="note">Calcul des niveaux après import des bougies MT5 de la journée précédente.</p></section>
-  <section class="panel"><div class="panelhead"><h3>Signal log</h3><span class="small muted">Journal local</span></div><div class="checklist"><div class="check"><b>Aucune alerte</b><span>Le moteur attend les données MT5.</span></div><div class="check"><b>Exécution désactivée</b><span>Décision finale laissée au trader.</span></div></div></section>
- </div>
- <div class="footer"><span>© XIII CAPITAL FX AI · PRIVATE TERMINAL</span><span>Prototype UI v0.1 · No live data</span></div>
+<div class="row"><div><div class="eyebrow">INSTITUTIONAL MARKET INTELLIGENCE</div><div class="title">Trading Scanner</div><div class="muted">TRESOR FX · SMC d’abord, ICT ensuite · Aucun cours ni signal inventé</div></div><span class="pill">MODE MANUEL · PROTOTYPE</span></div>
+<div class="markets" id="markets"></div><div class="row"><b class="muted" style="font-size:10px;letter-spacing:1.8px">SÉQUENCE MULTI-TIMEFRAME</b><span class="pill">D1 → H4/H1 → M30 → M15 → M3</span></div><div class="tfs" id="tfs"></div>
+<section class="panel"><div class="row"><b>Signal Engine</b><span class="pill">Données manuelles uniquement</span></div><div class="status" id="signal">WAIT</div><p class="note" id="why">Renseigne les observations et valide les conditions. Sans données et confirmations suffisantes, le statut reste WAIT.</p>
+<div class="kpis"><div class="kpi"><small>MARCHÉ</small><b id="chosenMarket">XAUUSD</b></div><div class="kpi"><small>TIMEFRAME</small><b id="chosenTf">D1</b></div><div class="kpi"><small>MT5</small><b>OFFLINE</b></div></div></section>
+
+<details open><summary>1 · D1 — Biais, CRT et bougies J-2 / J-1</summary><div class="inside">
+<div class="grid">
+<div class="field"><label>Biais D1 observé</label><select id="bias"><option value="">Non défini</option><option>Haussier</option><option>Baissier</option><option>Neutre</option></select></div>
+<div class="field"><label>J-1 a-t-elle pris la liquidité de J-2 ?</label><select id="sweep"><option value="">À vérifier</option><option value="high">Au-dessus du plus haut J-2</option><option value="low">Au-dessous du plus bas J-2</option><option value="none">Aucune prise observée</option><option value="unclear">Capture insuffisante / incertain</option></select></div>
+</div>
+<div class="check"><input type="checkbox" id="crt"> CRT analysé</div><div class="check"><input type="checkbox" id="ob"> OB identifié</div><div class="check"><input type="checkbox" id="bb"> BB analysées</div><div class="check"><input type="checkbox" id="fvg"> FVG identifié</div>
+<label>Observations J-2 / J-1 (décrire les mèches, hauts/bas et clôtures)</label><textarea id="dailyNotes" placeholder="Saisir uniquement ce que tu observes sur le graphique..."></textarea>
+</div></details>
+
+<details><summary>2 · H4 / H1 — Structure et liquidité externe</summary><div class="inside">
+<div class="check"><input type="checkbox" id="structure"> Structure de marché identifiée</div><div class="check"><input type="checkbox" id="displacement"> Déplacement confirmé</div><div class="check"><input type="checkbox" id="external"> Liquidité externe BSL / SSL repérée</div>
+<label>Observations H4 / H1</label><textarea id="h4notes"></textarea></div></details>
+
+<details><summary>3 · M30 — Volume Profile de la veille</summary><div class="inside"><div class="grid">
+<div class="field"><label>VAH</label><input id="vah" type="text" placeholder="Niveau observé"></div><div class="field"><label>POC</label><input id="poc" type="text" placeholder="Niveau observé"></div><div class="field"><label>VAL</label><input id="val" type="text" placeholder="Niveau observé"></div><div class="field"><label>Session / date profil</label><input id="vpdate" type="text" placeholder="Date et période"></div>
+</div><div class="check"><input type="checkbox" id="vpvalid"> Volume Profile de la veille vérifié sur le graphique</div><p class="note">Les niveaux restent vides tant que tu ne les as pas saisis. Aucune valeur automatique n'est supposée.</p></div></details>
+
+<details><summary>4 · M15 — Setup et liquidité interne</summary><div class="inside">
+<div class="check"><input type="checkbox" id="internal"> Liquidité interne identifiée</div><div class="check"><input type="checkbox" id="bslssl"> BSL / SSL identifié</div><div class="check"><input type="checkbox" id="ob15"> OB / breaker validé</div><div class="check"><input type="checkbox" id="fvg15"> FVG validé</div><div class="check"><input type="checkbox" id="ote"> OTE vérifié</div>
+<label>Observations M15</label><textarea id="m15notes"></textarea></div></details>
+
+<details><summary>5 · M3 — Confirmation d'entrée</summary><div class="inside">
+<div class="grid"><div class="field"><label>Direction envisagée</label><select id="direction"><option value="">Aucune</option><option value="BUY">BUY</option><option value="SELL">SELL</option></select></div><div class="field"><label>Confirmation structurelle</label><select id="trigger"><option value="">Aucune</option><option>CISD</option><option>CHoCH</option></select></div></div>
+<div class="check"><input type="checkbox" id="reversal"> Bougie de retournement clôturée et confirmée</div>
+<label>Entrée (niveau observé)</label><input id="entry" type="text" placeholder="Laisser vide si non défini">
+<label>Stop Loss (niveau observé)</label><input id="sl" type="text" placeholder="Laisser vide si non défini">
+<label>Take Profit (niveau observé)</label><input id="tp" type="text" placeholder="Laisser vide si non défini">
+<label>Justification M3</label><textarea id="m3notes"></textarea></div></details>
+
+<section class="panel wide"><b>Contrôle du setup</b><p class="note">Le bouton vérifie uniquement les validations cochées et les informations saisies. Il ne remplace pas l'analyse visuelle et ne lit pas encore XM MT5.</p>
+<div class="actions"><button class="primary" id="evaluate">Évaluer les conditions</button><button id="save">Enregistrer l'analyse</button><button class="danger" id="reset">Effacer ce formulaire</button></div><p id="missing" class="note">Conditions manquantes affichées ici.</p></section>
+<section class="panel wide"><div class="row"><b>Journal local</b><button id="clearLog" class="danger">Effacer le journal</button></div><div id="log" class="note">Aucune analyse enregistrée.</div></section>
+<p class="note">Important : l'application ne reçoit pas encore les cours en direct. Le pont XM MT5 pour Windows/VPS sera une phase séparée. Ne saisis jamais tes identifiants ou mots de passe XM ici. Les données saisies sont stockées localement dans ce navigateur.</p>
 </main>
 <script>
-document.querySelectorAll('.market').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.market').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('charttitle').textContent=b.dataset.market+' · Graphique principal';}));
-document.querySelectorAll('.tf').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tf').forEach(x=>x.classList.remove('active'));b.classList.add('active');}));
-function tick(){document.getElementById('clock').textContent=new Date().toLocaleString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
-tick();setInterval(tick,1000);
+const markets=['XAUUSD','BTCUSD','EURUSD','GBPUSD','US100'],tfs=['D1','H4','H1','M30','M15','M3'];let market='XAUUSD',tf='D1';
+const $=id=>document.getElementById(id);
+markets.forEach(m=>{let b=document.createElement('button');b.textContent=m;b.className=m===market?'active':'';b.onclick=()=>{market=m;document.querySelectorAll('#markets button').forEach(x=>x.classList.toggle('active',x.textContent===m));$('chosenMarket').textContent=m;persist()};$('markets').append(b)});
+tfs.forEach(t=>{let b=document.createElement('button');b.textContent=t;b.className=t===tf?'active':'';b.onclick=()=>{tf=t;document.querySelectorAll('#tfs button').forEach(x=>x.classList.toggle('active',x.textContent===t));$('chosenTf').textContent=t;persist()};$('tfs').append(b)});
+const ids=['bias','sweep','crt','ob','bb','fvg','dailyNotes','structure','displacement','external','h4notes','vah','poc','val','vpdate','vpvalid','internal','bslssl','ob15','fvg15','ote','m15notes','direction','trigger','reversal','entry','sl','tp','m3notes'];
+function data(){let d={market,tf};ids.forEach(id=>{let e=$(id);d[id]=e.type==='checkbox'?e.checked:e.value});return d}
+function load(d){if(!d)return;market=d.market||market;tf=d.tf||tf;ids.forEach(id=>{let e=$(id);if(d[id]!==undefined){if(e.type==='checkbox')e.checked=d[id];else e.value=d[id]}});document.querySelectorAll('#markets button').forEach(x=>x.classList.toggle('active',x.textContent===market));document.querySelectorAll('#tfs button').forEach(x=>x.classList.toggle('active',x.textContent===tf));$('chosenMarket').textContent=market;$('chosenTf').textContent=tf}
+function persist(){localStorage.setItem('xiiiDraft',JSON.stringify(data()))}
+ids.forEach(id=>$(id).addEventListener('input',persist));
+function evaluate(){let d=data(),missing=[];if(!d.bias||d.bias==='Neutre')missing.push('Biais D1 directionnel non défini');if(!d.sweep||d.sweep==='unclear')missing.push('Prise de liquidité J-1 / J-2 à clarifier');if(!d.crt||!d.ob||!d.bb||!d.fvg)missing.push('Validation complète CRT / OB / BB / FVG');if(!d.structure||!d.displacement||!d.external)missing.push('Structure, déplacement et liquidité externe H4/H1');if(!d.vpvalid||!d.vah||!d.poc||!d.val)missing.push('Volume Profile M30 vérifié avec VAH, POC et VAL');if(!d.internal||!d.bslssl||!d.ob15||!d.fvg15||!d.ote)missing.push('Setup M15 incomplet');if(!d.direction||!d.trigger||!d.reversal||!d.entry||!d.sl||!d.tp)missing.push('Confirmation M3 ou niveaux de trade manquants');let aligned=(d.direction==='BUY'&&d.bias==='Haussier')||(d.direction==='SELL'&&d.bias==='Baissier');if(d.direction&&!aligned)missing.push('Direction envisagée non alignée avec le biais D1');let ready=missing.length===0;$('signal').textContent='WAIT';$('why').textContent=ready?'Toutes les cases sont renseignées manuellement. Vérifie encore le graphique avant toute décision.':'Le setup n’est pas confirmé.';$('missing').textContent=ready?'Checklist complète, mais confirmation finale à faire visuellement sur le graphique.':'À compléter : '+missing.join(' · ');persist();return {ready,missing,d}}
+$('evaluate').onclick=evaluate;
+$('save').onclick=()=>{let r=evaluate(),arr=JSON.parse(localStorage.getItem('xiiiLog')||'[]');arr.unshift({date:new Date().toLocaleString('fr-FR'),market,tf,status:'WAIT',missing:r.missing,notes:r.d.dailyNotes});localStorage.setItem('xiiiLog',JSON.stringify(arr.slice(0,30)));renderLog()};
+$('reset').onclick=()=>{if(confirm('Effacer les champs de cette analyse ?')){ids.forEach(id=>{let e=$(id);if(e.type==='checkbox')e.checked=false;else e.value=''});$('signal').textContent='WAIT';$('missing').textContent='Formulaire effacé.';persist()}};
+function renderLog(){let arr=JSON.parse(localStorage.getItem('xiiiLog')||'[]');$('log').innerHTML=arr.length?arr.map(x=>`<div class="entry"><b>${x.market} · ${x.tf} · ${x.status}</b><br>${x.date}<br><span class="tag">${x.missing.length?x.missing.join(' / '):'Checklist complète — revue manuelle requise'}</span></div>`).join(''):'Aucune analyse enregistrée.'}
+$('clearLog').onclick=()=>{localStorage.removeItem('xiiiLog');renderLog()};
+try{load(JSON.parse(localStorage.getItem('xiiiDraft')||'null'))}catch(e){}renderLog();
 </script>
 </body></html>

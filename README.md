@@ -1,26 +1,11 @@
-# XIII CAPITAL FX AI — Prototype v0.1
+# XIII CAPITAL FX AI — TRESOR FX
+Version 0.4 — ajustements visuels mobile.
 
-## Ce que contient cette première version
-- Interface web responsive (ordinateur et iPhone).
-- Sélecteur des marchés : XAUUSD, BTCUSD, EURUSD, GBPUSD, US100.
-- Vue multi-timeframe D1 / H4 / H1 / M30 / M15 / M3.
-- Modules visuels alignés sur TRESOR FX : CRT, OB, BB, FVG, liquidité, Volume Profile, CISD et CHoCH.
-- Panneau Signal Engine et Trade Plan.
+- En-tête compact sur iPhone, nom de marque maintenu sur une seule ligne.
+- Espacements verticaux réduits.
+- Checklist TRESOR FX et journal local conservés.
+- Moteur maintenu sur WAIT : aucune donnée de marché ni aucun signal fictif.
+- Aucune connexion XM MT5 dans cette version.
 
-## Important
-Ceci est un prototype d'interface, pas encore un scanner connecté. Il n'affiche volontairement aucun prix, graphique ou signal fictif. Tous les modules restent en attente tant que les données réelles ne proviennent pas de XM MT5.
-
-## Ouvrir le prototype
-1. Décompresser le ZIP.
-2. Ouvrir `index.html` dans Chrome, Safari ou Edge.
-3. Pour l'utiliser sur iPhone, transférer le dossier vers un hébergement web privé/HTTPS.
-
-## Étape suivante : connexion XM MT5
-Une connexion réelle nécessite :
-- XM MT5 installé et connecté sur un PC Windows ou VPS.
-- Un Expert Advisor MQL5 (pont) qui lit les bougies et ticks des symboles.
-- Une API sécurisée côté serveur pour recevoir ces données.
-- Le moteur TRESOR FX qui calcule le biais D1, les niveaux du profil précédent, les zones et confirmations.
-- Authentification privée et chiffrement des échanges.
-
-Ne partage pas ton mot de passe MT5. Le prototype ne passe aucun ordre et ne demande aucun identifiant de trading.
+Publication : remplacer `index.html` à la racine du dépôt GitHub, puis valider le commit. GitHub Pages republiera automatiquement.
+Ne jamais saisir les identifiants XM dans cette application.
