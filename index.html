@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XIII CAPITAL FX AI</title>
+<style>
+:root{--bg:#080c12;--panel:#101722;--panel2:#0c131d;--line:#202c3b;--muted:#8190a3;--text:#e8eef7;--gold:#d8ad55;--green:#36c991;--red:#f06b73;--blue:#6aa8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 70% -20%,#172538 0,transparent 38%),var(--bg);color:var(--text);font:14px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#080d14eF;position:sticky;top:0;z-index:3}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-weight:900;letter-spacing:-2px;border-radius:10px}.brand strong{letter-spacing:1.7px;font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
+.headright{display:flex;align-items:center;gap:12px}.pill{border:1px solid var(--line);background:var(--panel);padding:8px 11px;border-radius:20px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:7px}
+main{max-width:1500px;margin:auto;padding:22px 24px 40px}.topline{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2.5px;font-weight:700}.title{font-size:25px;font-weight:750;margin:5px 0}.sub{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns: minmax(0,1.7fr) minmax(300px,.9fr);gap:16px}.panel{background:linear-gradient(145deg,#121b27,#0d141e);border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 12px 30px #0002}
+.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.panelhead h3{margin:0;font-size:12px;letter-spacing:1px;text-transform:uppercase}.muted{color:var(--muted)}.small{font-size:11px}
+select,button{background:#0a111a;color:var(--text);border:1px solid #2a394b;border-radius:7px;padding:9px 11px;font:inherit}button{cursor:pointer}button.active{border-color:var(--gold);color:var(--gold);background:#241e13}
+.marketrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.market{padding:9px 13px;border-radius:8px;font-weight:650;font-size:12px}.market.active{background:#2a2418;border-color:var(--gold);color:#f2cf83}
+.chartbox{height:315px;background:repeating-linear-gradient(0deg,transparent 0 51px,#1b2735 52px),repeating-linear-gradient(90deg,transparent 0 74px,#1b2735 75px),#0a1119;border:1px solid #1d2a39;border-radius:9px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.chartinner{max-width:390px}.charticon{font-size:30px;color:#60758c;margin-bottom:10px}.chartinner strong{display:block;font-size:14px;margin-bottom:7px}.chartinner p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+.tfrow{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.tf{font-size:11px;padding:6px 10px}.tf.active{border-color:var(--blue);color:var(--blue)}
+.statusbox{display:flex;align-items:center;justify-content:space-between;padding:14px;border-radius:9px;background:#111c29;border:1px solid #26384d;margin-bottom:12px}.status{font-weight:800;letter-spacing:1px;color:#f0c875}.status:before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold);border-radius:50%;margin:0 8px 1px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.kpi{background:#0b131d;border:1px solid var(--line);border-radius:8px;padding:11px}.kpi label{display:block;color:var(--muted);font-size:10px;margin-bottom:7px}.kpi b{font-size:14px}
+.signal{font-size:23px;font-weight:850;letter-spacing:2px;color:var(--muted)}.signal.wait{color:var(--gold)}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.check{padding:10px;background:#0b131d;border:1px solid var(--line);border-radius:8px}.check b{display:block;font-size:11px;margin-bottom:5px}.check span{font-size:10px;color:var(--muted)}
+.wide{grid-column:1/-1}.scan-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.scan{background:#0b131d;border:1px solid var(--line);padding:12px;border-radius:8px}.scan b{display:block;font-size:12px;margin-bottom:7px}.scan span{font-size:10px;color:var(--muted)}.tag{display:inline-block;border:1px solid #5b4a2b;color:#d9b765;background:#211b11;padding:3px 6px;border-radius:5px;font-size:9px;margin-top:7px}
+.bottomgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.level{background:#0b131d;border:1px solid var(--line);border-radius:8px;padding:10px}.level label{display:block;font-size:10px;color:var(--muted);margin-bottom:7px}.level b{font-size:13px;color:#aab8c9}
+.note{font-size:11px;line-height:1.6;color:var(--muted);margin-top:12px}.footer{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;display:flex;justify-content:space-between;color:#657488;font-size:10px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.scan-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){header{padding:0 14px}.headright .pill:nth-child(2){display:none}main{padding:17px 12px}.title{font-size:21px}.chartbox{height:240px}.bottomgrid{grid-template-columns:1fr}.scan-grid{grid-template-columns:repeat(2,1fr)}.levels{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">XIII</div><div><strong>XIII CAPITAL FX AI</strong><small>POWERED BY TRESOR FX</small></div></div>
+ <div class="headright"><span class="pill"><i class="dot"></i>MT5 NON CONNECTÉ</span><span class="pill">MODE PROTOTYPE</span></div>
+</header>
+<main>
+ <div class="topline"><div><div class="eyebrow">INSTITUTIONAL MARKET INTELLIGENCE</div><div class="title">Trading Scanner</div><div class="sub">Analyse multi-timeframe · SMC d'abord, ICT ensuite</div></div><div class="sub" id="clock">--:--:--</div></div>
+ <div class="marketrow" id="markets">
+  <button class="market active" data-market="XAUUSD">XAUUSD</button><button class="market" data-market="BTCUSD">BTCUSD</button><button class="market" data-market="EURUSD">EURUSD</button><button class="market" data-market="GBPUSD">GBPUSD</button><button class="market" data-market="US100">US100</button>
+ </div>
+ <div class="grid">
+  <section class="panel">
+   <div class="panelhead"><h3 id="charttitle">XAUUSD · Graphique principal</h3><span class="small muted">Flux réel requis</span></div>
+   <div class="chartbox"><div class="chartinner"><div class="charticon">⌁</div><strong>En attente de connexion XM MT5</strong><p>Le graphique et les prix apparaîtront ici lorsque le pont MT5 sera installé et connecté. Aucun cours fictif n'est affiché dans ce prototype.</p></div></div>
+   <div class="tfrow" id="tfs"><button class="tf">D1</button><button class="tf">H4</button><button class="tf">H1</button><button class="tf">M30</button><button class="tf">M15</button><button class="tf active">M3</button></div>
+  </section>
+  <aside class="panel">
+   <div class="panelhead"><h3>Signal engine</h3><span class="small muted">TRESOR FX</span></div>
+   <div class="statusbox"><div><div class="small muted">ÉTAT DU SETUP</div><div class="status">WAITING FOR DATA</div></div><div class="signal wait">WAIT</div></div>
+   <div class="kpis"><div class="kpi"><label>BIAS D1</label><b>Non défini</b></div><div class="kpi"><label>SETUP</label><b>En attente</b></div><div class="kpi"><label>CONFIRMATION</label><b>—</b></div></div>
+   <div class="panelhead"><h3>Trade plan</h3><span class="small muted">Pas d'ordre auto</span></div>
+   <div class="levels"><div class="level"><label>ENTRY</label><b>—</b></div><div class="level"><label>STOP LOSS</label><b>—</b></div><div class="level"><label>TAKE PROFIT</label><b>—</b></div><div class="level"><label>R:R</label><b>—</b></div></div>
+   <p class="note">Un signal BUY ou SELL ne sera proposé qu'après réception des données et validation des règles. Le scanner ne passe aucun ordre.</p>
+  </aside>
+  <section class="panel wide">
+   <div class="panelhead"><h3>Multi-timeframe analysis</h3><span class="small muted">Statut des modules · données non connectées</span></div>
+   <div class="scan-grid">
+    <div class="scan"><b>D1 · Direction</b><span>CRT · OB · BB · FVG</span><div class="tag">WAITING FOR DATA</div></div>
+    <div class="scan"><b>H4 · Structure</b><span>Structure · displacement</span><div class="tag">WAITING FOR DATA</div></div>
+    <div class="scan"><b>H1 · Liquidity</b><span>BSL · SSL · external</span><div class="tag">WAITING FOR DATA</div></div>
+    <div class="scan"><b>M30 · Volume</b><span>POC · VAH · VAL</span><div class="tag">WAITING FOR DATA</div></div>
+    <div class="scan"><b>M15 · Setup</b><span>OB · FVG · breaker · OTE</span><div class="tag">WAITING FOR DATA</div></div>
+    <div class="scan"><b>M3 · Entry</b><span>CISD · CHoCH · candle</span><div class="tag">WAITING FOR DATA</div></div>
+   </div>
+  </section>
+ </div>
+ <div class="bottomgrid">
+  <section class="panel"><div class="panelhead"><h3>Previous day volume profile</h3><span class="small muted">M30 · Fixed range</span></div><div class="levels"><div class="level"><label>VAH</label><b>—</b></div><div class="level"><label>POC</label><b>—</b></div><div class="level"><label>VAL</label><b>—</b></div><div class="level"><label>SESSION</label><b>—</b></div></div><p class="note">Calcul des niveaux après import des bougies MT5 de la journée précédente.</p></section>
+  <section class="panel"><div class="panelhead"><h3>Signal log</h3><span class="small muted">Journal local</span></div><div class="checklist"><div class="check"><b>Aucune alerte</b><span>Le moteur attend les données MT5.</span></div><div class="check"><b>Exécution désactivée</b><span>Décision finale laissée au trader.</span></div></div></section>
+ </div>
+ <div class="footer"><span>© XIII CAPITAL FX AI · PRIVATE TERMINAL</span><span>Prototype UI v0.1 · No live data</span></div>
+</main>
+<script>
+document.querySelectorAll('.market').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.market').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('charttitle').textContent=b.dataset.market+' · Graphique principal';}));
+document.querySelectorAll('.tf').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tf').forEach(x=>x.classList.remove('active'));b.classList.add('active');}));
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+tick();setInterval(tick,1000);
+</script>
+</body></html>
