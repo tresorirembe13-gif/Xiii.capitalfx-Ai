@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XIII CAPITAL FX AI</title>
+<title>XIII CAPITAL FX AI — v0.7</title>
 <style>
 :root{--bg:#080c12;--line:#253246;--muted:#91a0b3;--text:#e8eef7;--gold:#d8ad55}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#1b2b40 0,transparent 42%),var(--bg);color:var(--text);font:14px Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -20,6 +20,7 @@ details{border:1px solid var(--line);border-radius:11px;margin:10px 0;background
 .check{display:flex;align-items:center;gap:9px;padding:8px 0;font-size:12px}.check input{accent-color:var(--gold);width:17px;height:17px;margin:0}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.kpi{background:#0b131d;border:1px solid var(--line);padding:12px;border-radius:9px;min-width:0}.kpi small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px}.kpi b{display:block;margin-top:6px;font-size:14px;overflow-wrap:anywhere}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.primary{border-color:var(--gold);color:#f2cf83;background:#241e13}.danger{border-color:#75434a;color:#ff9ba1}.entry{border-top:1px solid var(--line);padding:11px 0;font-size:12px}.tag{color:var(--gold);font-size:10px;line-height:1.6}
+.capture-inline{border:1px dashed #46556a;background:#0a111a;border-radius:10px;padding:11px;margin:12px 0}.capture-inline b{font-size:12px}.capture-inline input{display:block;width:100%;margin-top:8px;font-size:11px}.capture-inline img{display:none;width:100%;max-height:230px;object-fit:contain;margin-top:9px;border-radius:8px;background:#05080d}.capture-inline.has-image img{display:block}.capture-inline .remove-shot{display:none;margin-top:7px}.capture-inline.has-image .remove-shot{display:inline-block}
 @media(min-width:900px){.analysis-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.8fr);gap:14px;align-items:start}.analysis-layout>.panel{margin-top:0}.analysis-layout .wide{grid-column:1/-1}}
 @media(max-width:650px){header{height:60px;padding:0 10px;gap:7px}.brand{font-size:10px;letter-spacing:.8px;gap:7px;line-height:1.1}.brand:before{width:30px;height:34px;flex:0 0 30px;font-size:10px}.brand small{font-size:7px;letter-spacing:1.25px;margin-top:3px}.header-status{font-size:8px;padding:6px 7px;letter-spacing:0}main{padding:13px 12px 30px}.title{font-size:21px}.panel{padding:13px;border-radius:12px}.grid{grid-template-columns:1fr;gap:8px}.kpis{gap:6px}.kpi{padding:9px}.kpi b{font-size:12px}summary{padding:14px;font-size:13px}.markets button,.tfs button{padding:9px 11px;font-size:11px}.status{font-size:21px}.markets{margin:9px 0}.tfs{margin:8px 0 10px}.analysis-layout>.row{margin-bottom:0}.analysis-layout .panel{margin-top:8px}}
 </style>
@@ -27,12 +28,12 @@ details{border:1px solid var(--line);border-radius:11px;margin:10px 0;background
 <body>
 <header><div class="brand">XIII CAPITAL FX AI<small>POWERED BY TRESOR FX</small></div><span class="pill header-status">XM MT5 : NON CONNECTÉ</span></header>
 <main>
-<div class="row"><div><div class="eyebrow">INSTITUTIONAL MARKET INTELLIGENCE</div><div class="title">Trading Scanner</div><div class="muted">TRESOR FX · SMC d’abord, ICT ensuite · Aucun cours ni signal inventé</div></div><span class="pill">MODE MANUEL · PROTOTYPE</span></div>
+<div class="row"><div><div class="eyebrow">INSTITUTIONAL MARKET INTELLIGENCE</div><div class="title">Trading Scanner</div><div class="muted">TRESOR FX · SMC d’abord, ICT ensuite · Captures + checklist dans un seul espace</div></div><span class="pill">V0.7 · IA MULTIMODALE</span></div>
 <div class="markets" id="markets"></div><div class="row"><b class="muted" style="font-size:10px;letter-spacing:1.8px">SÉQUENCE MULTI-TIMEFRAME</b><span class="pill">D1 → H4/H1 → M30 → M15 → M3</span></div><div class="tfs" id="tfs"></div>
 <section class="panel"><div class="row"><b>Signal Engine</b><span class="pill">Données manuelles uniquement</span></div><div class="status" id="signal">WAIT</div><p class="note" id="why">Renseigne les observations et valide les conditions. Sans données et confirmations suffisantes, le statut reste WAIT.</p>
 <div class="kpis"><div class="kpi"><small>MARCHÉ</small><b id="chosenMarket">XAUUSD</b></div><div class="kpi"><small>TIMEFRAME</small><b id="chosenTf">D1</b></div><div class="kpi"><small>MT5</small><b>OFFLINE</b></div></div></section>
 
-<details open><summary>1 · D1 — Biais, CRT et bougies J-2 / J-1</summary><div class="inside">
+<details open><summary>1 · D1 — Biais, CRT et bougies J-2 / J-1</summary><div class="inside"><div class="capture-inline" data-capture="D1"><b>CAPTURE D1 · Importer le graphique</b><input type="file" accept="image/*" capture="environment"><img alt="Aperçu D1"><button type="button" class="remove-shot">Retirer la capture</button></div>
 <div class="grid">
 <div class="field"><label>Biais D1 observé</label><select id="bias"><option value="">Non défini</option><option>Haussier</option><option>Baissier</option><option>Neutre</option></select></div>
 <div class="field"><label>J-1 a-t-elle pris la liquidité de J-2 ?</label><select id="sweep"><option value="">À vérifier</option><option value="high">Au-dessus du plus haut J-2</option><option value="low">Au-dessous du plus bas J-2</option><option value="none">Aucune prise observée</option><option value="unclear">Capture insuffisante / incertain</option></select></div>
@@ -41,11 +42,11 @@ details{border:1px solid var(--line);border-radius:11px;margin:10px 0;background
 <label>Observations J-2 / J-1 (décrire les mèches, hauts/bas et clôtures)</label><textarea id="dailyNotes" placeholder="Saisir uniquement ce que tu observes sur le graphique..."></textarea>
 </div></details>
 
-<details><summary>2 · H4 / H1 — Structure et liquidité externe</summary><div class="inside">
+<details><summary>2 · H4 / H1 — Structure et liquidité externe</summary><div class="inside"><div class="capture-inline" data-capture="H4"><b>CAPTURE H4 · Importer le graphique</b><input type="file" accept="image/*" capture="environment"><img alt="Aperçu H4"><button type="button" class="remove-shot">Retirer la capture</button></div>
 <div class="check"><input type="checkbox" id="structure"> Structure de marché identifiée</div><div class="check"><input type="checkbox" id="displacement"> Déplacement confirmé</div><div class="check"><input type="checkbox" id="external"> Liquidité externe BSL / SSL repérée</div>
 <label>Observations H4 / H1</label><textarea id="h4notes"></textarea></div></details>
 
-<details><summary>3 · M30 — Volume Profile de la veille</summary><div class="inside"><div class="grid">
+<details><summary>3 · M30 — Volume Profile de la veille</summary><div class="inside"><div class="capture-inline" data-capture="M30"><b>CAPTURE M30 · Importer le graphique avec Volume Profile</b><input type="file" accept="image/*" capture="environment"><img alt="Aperçu M30"><button type="button" class="remove-shot">Retirer la capture</button></div><div class="grid">
 <div class="field"><label>VAH</label><input id="vah" type="text" placeholder="Niveau observé"></div><div class="field"><label>POC</label><input id="poc" type="text" placeholder="Niveau observé"></div><div class="field"><label>VAL</label><input id="val" type="text" placeholder="Niveau observé"></div><div class="field"><label>Session / date profil</label><input id="vpdate" type="text" placeholder="Date et période"></div>
 </div><div class="check"><input type="checkbox" id="vpvalid"> Volume Profile de la veille vérifié sur le graphique</div><p class="note">Les niveaux restent vides tant que tu ne les as pas saisis. Aucune valeur automatique n'est supposée.</p></div></details>
 
@@ -53,7 +54,7 @@ details{border:1px solid var(--line);border-radius:11px;margin:10px 0;background
 <div class="check"><input type="checkbox" id="internal"> Liquidité interne identifiée</div><div class="check"><input type="checkbox" id="bslssl"> BSL / SSL identifié</div><div class="check"><input type="checkbox" id="ob15"> OB / breaker validé</div><div class="check"><input type="checkbox" id="fvg15"> FVG validé</div><div class="check"><input type="checkbox" id="ote"> OTE vérifié</div>
 <label>Observations M15</label><textarea id="m15notes"></textarea></div></details>
 
-<details><summary>5 · M3 — Confirmation d'entrée</summary><div class="inside">
+<details><summary>5 · M3 — Confirmation d'entrée</summary><div class="inside"><div class="capture-inline" data-capture="M5"><b>CAPTURE M5 · Préconfirmation visuelle</b><input type="file" accept="image/*" capture="environment"><img alt="Aperçu M5"><button type="button" class="remove-shot">Retirer la capture</button></div><p class="note">M5 sert à préparer la confirmation. La validation sniper reste sur M3 selon la méthode TRESOR FX.</p>
 <div class="grid"><div class="field"><label>Direction envisagée</label><select id="direction"><option value="">Aucune</option><option value="BUY">BUY</option><option value="SELL">SELL</option></select></div><div class="field"><label>Confirmation structurelle</label><select id="trigger"><option value="">Aucune</option><option>CISD</option><option>CHoCH</option></select></div></div>
 <div class="check"><input type="checkbox" id="reversal"> Bougie de retournement clôturée et confirmée</div>
 <label>Entrée (niveau observé)</label><input id="entry" type="text" placeholder="Laisser vide si non défini">
@@ -61,29 +62,20 @@ details{border:1px solid var(--line);border-radius:11px;margin:10px 0;background
 <label>Take Profit (niveau observé)</label><input id="tp" type="text" placeholder="Laisser vide si non défini">
 <label>Justification M3</label><textarea id="m3notes"></textarea></div></details>
 
+<section class="panel wide" id="aiPanel">
+<div class="row"><b>Analyse IA des captures · TRESOR FX</b><span class="pill">BÊTA · VALIDATION HUMAINE</span></div>
+<p class="note">Importe D1, H4, M30 et M5 dans les sections ci-dessus, puis lance l’analyse. L’IA décrit ce qui est réellement lisible, signale les incertitudes et ne passe aucun ordre.</p>
+<label>Code d’accès privé du scanner</label><input id="aiAccess" type="password" autocomplete="off" placeholder="Code fourni lors de la configuration Cloudflare">
+<label>Adresse du Worker Cloudflare</label><input id="workerUrl" type="text" placeholder="https://xiii-capital-ai.<ton-compte>.workers.dev">
+<div class="actions"><button class="primary" id="runAI">Analyser les 4 captures avec l’IA</button><button id="clearAI">Effacer le rapport</button></div>
+<p id="aiStatus" class="note" aria-live="polite">IA non configurée. Le Worker Cloudflare doit être déployé et ses secrets ajoutés avant utilisation.</p>
+<div id="aiReport" class="note" style="white-space:pre-wrap;line-height:1.65"></div>
+</section>
 <section class="panel wide"><b>Contrôle du setup</b><p class="note">Le bouton vérifie uniquement les validations cochées et les informations saisies. Il ne remplace pas l'analyse visuelle et ne lit pas encore XM MT5.</p>
 <div class="actions"><button class="primary" id="evaluate">Évaluer les conditions</button><button id="save">Enregistrer l'analyse</button><button class="danger" id="reset">Effacer ce formulaire</button></div><p id="missing" class="note">Conditions manquantes affichées ici.</p></section>
 <section class="panel wide"><div class="row"><b>Journal local</b><button id="clearLog" class="danger">Effacer le journal</button></div><div id="log" class="note">Aucune analyse enregistrée.</div></section>
-<p class="note">Important : l'application ne reçoit pas encore les cours en direct. Le pont XM MT5 pour Windows/VPS sera une phase séparée. Ne saisis jamais tes identifiants ou mots de passe XM ici. Les données saisies sont stockées localement dans ce navigateur.</p>
+<p class="note">Important : l'application ne reçoit pas encore les cours en direct. Le pont XM MT5 pour Windows/VPS sera une phase séparée. Ne saisis jamais tes identifiants ou mots de passe XM ici. Les champs saisis sont stockés localement dans ce navigateur. Les captures restent dans ton navigateur jusqu’au clic sur Analyser. À ce moment, elles sont transmises au Worker Cloudflare puis à l’API OpenAI pour générer le rapport. Ne téléverse aucune information de compte ou donnée personnelle.</p>
 
-<section class="panel" id="captureScanner">
- <div class="eyebrow">MOBILE IMAGE WORKFLOW · V0.5</div>
- <div class="row"><div><h2 style="margin:6px 0">Chart Capture Scanner</h2><div class="note">Importe tes captures depuis ton iPhone, dans l’ordre de notre méthode TRESOR FX.</div></div><span class="tag">MANUAL INPUT · READ ONLY</span></div>
- <div class="capture-grid">
-  <div class="capture-card"><b>01 · D1 — Biais</b><p class="note">J-2 / J-1 · CRT · OB · BB · FVG · liquidité</p><input type="file" accept="image/*" capture="environment" data-shot="D1"><img class="preview" alt="Aperçu D1"><button type="button" class="remove-shot">Retirer</button></div>
-  <div class="capture-card"><b>02 · H4 — Structure</b><p class="note">BOS / CHoCH · déplacement · liquidité externe</p><input type="file" accept="image/*" capture="environment" data-shot="H4"><img class="preview" alt="Aperçu H4"><button type="button" class="remove-shot">Retirer</button></div>
-  <div class="capture-card"><b>03 · M30 — Zones</b><p class="note">Volume Profile · VAH · POC · VAL</p><input type="file" accept="image/*" capture="environment" data-shot="M30"><img class="preview" alt="Aperçu M30"><button type="button" class="remove-shot">Retirer</button></div>
-  <div class="capture-card"><b>04 · M5 — Déclencheur</b><p class="note">CISD / CHoCH · FVG · bougie de retournement</p><input type="file" accept="image/*" capture="environment" data-shot="M5"><img class="preview" alt="Aperçu M5"><button type="button" class="remove-shot">Retirer</button></div>
- </div>
- <div class="row" style="margin-top:14px"><span id="captureStatus" class="note">0/4 captures importées.</span><button type="button" id="clearCaptures">Effacer les captures</button></div>
- <div class="note" style="margin-top:12px">Important : cette version organise et affiche tes images sur l’appareil. Elle ne transmet pas encore les captures à une IA et ne calcule pas automatiquement un signal. Après import, joins les mêmes images dans notre conversation pour l’analyse. Aucun BUY/SELL automatique : statut WAIT tant que les confirmations ne sont pas vérifiées.</div>
-</section>
-<style>
-.capture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.capture-card{min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px;background:#0a111a}.capture-card p{min-height:30px}.capture-card input{width:100%;font-size:11px;padding:8px}.preview{display:none;width:100%;max-height:220px;object-fit:contain;margin-top:10px;border-radius:8px;background:#05080d}.remove-shot{display:none;margin-top:8px;padding:7px 10px;font-size:11px}.capture-card.has-image .preview,.capture-card.has-image .remove-shot{display:block}.tag{font-size:10px;color:var(--gold);border:1px solid var(--line);padding:6px 9px;border-radius:20px}@media(max-width:620px){.capture-grid{grid-template-columns:1fr}#captureScanner{padding:13px}}
-</style>
-<script>
-(()=>{const cards=[...document.querySelectorAll('.capture-card')],status=document.getElementById('captureStatus');let count=0;function update(){count=cards.filter(c=>c.classList.contains('has-image')).length;status.textContent=count+'/4 captures importées.'}cards.forEach(card=>{const input=card.querySelector('input'),img=card.querySelector('img'),remove=card.querySelector('.remove-shot');input.addEventListener('change',()=>{const f=input.files&&input.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Choisis une image.');input.value='';return}const reader=new FileReader();reader.onload=()=>{img.src=reader.result;card.classList.add('has-image');update()};reader.readAsDataURL(f)});remove.addEventListener('click',()=>{input.value='';img.removeAttribute('src');card.classList.remove('has-image');update()})});document.getElementById('clearCaptures').addEventListener('click',()=>{cards.forEach(c=>{c.querySelector('input').value='';c.querySelector('img').removeAttribute('src');c.classList.remove('has-image')});update()});})();
-</script>
 
 </main>
 <script>
@@ -102,6 +94,25 @@ $('save').onclick=()=>{let r=evaluate(),arr=JSON.parse(localStorage.getItem('xii
 $('reset').onclick=()=>{if(confirm('Effacer les champs de cette analyse ?')){ids.forEach(id=>{let e=$(id);if(e.type==='checkbox')e.checked=false;else e.value=''});$('signal').textContent='WAIT';$('missing').textContent='Formulaire effacé.';persist()}};
 function renderLog(){let arr=JSON.parse(localStorage.getItem('xiiiLog')||'[]');$('log').innerHTML=arr.length?arr.map(x=>`<div class="entry"><b>${x.market} · ${x.tf} · ${x.status}</b><br>${x.date}<br><span class="tag">${x.missing.length?x.missing.join(' / '):'Checklist complète — revue manuelle requise'}</span></div>`).join(''):'Aucune analyse enregistrée.'}
 $('clearLog').onclick=()=>{localStorage.removeItem('xiiiLog');renderLog()};
+// Captures conservées en mémoire dans la page ; aperçu local avant analyse.
+const captureFiles={};
+document.querySelectorAll('.capture-inline').forEach(box=>{const key=box.dataset.capture,input=box.querySelector('input'),img=box.querySelector('img'),remove=box.querySelector('.remove-shot');input.addEventListener('change',()=>{const f=input.files&&input.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Choisis une image.');input.value='';return}captureFiles[key]=f;const reader=new FileReader();reader.onload=()=>{img.src=reader.result;box.classList.add('has-image')};reader.readAsDataURL(f)});remove.addEventListener('click',()=>{delete captureFiles[key];input.value='';img.removeAttribute('src');box.classList.remove('has-image')})});
+function fileToDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+$('runAI').onclick=async()=>{
+ const endpoint=$('workerUrl').value.trim().replace(/\/$/,''),access=$('aiAccess').value.trim();
+ if(!endpoint||!/^https:\/\//i.test(endpoint)){ $('aiStatus').textContent='Ajoute une adresse HTTPS valide du Worker Cloudflare.';return; }
+ if(!access){$('aiStatus').textContent='Saisis le code d’accès privé configuré dans Cloudflare.';return;}
+ const needed=['D1','H4','M30','M5'];const absent=needed.filter(k=>!captureFiles[k]);if(absent.length){$('aiStatus').textContent='Captures manquantes : '+absent.join(', ')+'.';return;}
+ $('runAI').disabled=true;$('aiStatus').textContent='Analyse en cours… Les captures sont envoyées au moteur IA sécurisé.';$('aiReport').textContent='';
+ try{
+  const images={};for(const k of needed){const f=captureFiles[k];if(f.size>8*1024*1024)throw new Error('La capture '+k+' dépasse 8 Mo. Réduis sa taille puis réessaie.');images[k]=await fileToDataURL(f)}
+  const response=await fetch(endpoint+'/analyze',{method:'POST',headers:{'Content-Type':'application/json','X-Scanner-Access':access},body:JSON.stringify({market,images,notes:{daily:$('dailyNotes').value,h4:$('h4notes').value,m15:$('m15notes').value,m3:$('m3notes').value,volumeProfile:{vah:$('vah').value,poc:$('poc').value,val:$('val').value,date:$('vpdate').value}}})});
+  const payload=await response.json().catch(()=>({error:'Réponse serveur illisible'}));if(!response.ok)throw new Error(payload.error||'Erreur serveur '+response.status);
+  $('aiReport').textContent=payload.analysis||'Aucun texte retourné.';$('aiStatus').textContent='Analyse terminée. Vérifie les prix et les structures directement sur le graphique ; aucune entrée n’est autorisée par ce rapport seul.';
+ }catch(err){$('aiStatus').textContent='Échec de l’analyse : '+err.message;$('aiReport').textContent='';}
+ finally{$('runAI').disabled=false}
+};
+$('clearAI').onclick=()=>{$('aiReport').textContent='';$('aiStatus').textContent='Rapport effacé.'};
 try{load(JSON.parse(localStorage.getItem('xiiiDraft')||'null'))}catch(e){}renderLog();
 </script>
 </body></html>
